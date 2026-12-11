@@ -62,16 +62,42 @@
                     palya[idxSor, idxOszlop] = '.';
                 }
             }
-/*
+
+            for (int idx = 0; idx < maxAknaSzam; idx++)
+            {
+                palya[rndSzam.Next(0, palyaSorok - 1), rndSzam.Next(0, palyaOszlopok - 1)] = '#';
+            }
+
             for (int idxSor = 0; idxSor <= palyaSorok - 1; idxSor++)
             {
                 for (int idxOszlop = 0; idxOszlop <= palyaOszlopok - 1; idxOszlop++)
                 {
-                    Console.Write(palya[idxSor, idxOszlop]);
+                    if (palya[idxSor, idxOszlop] == '#')
+                    {
+                        Console.Write('.');
+                    }
+                    else
+                    {
+                        Console.Write(palya[idxSor, idxOszlop]);
+                    }
                 }
                 Console.WriteLine();
             }
-*/
+
+            int lovesSor;
+            int lovesOszlop;
+            do
+            {
+                Console.Write($"Írd be melyik sorba szeretnél lőni(1-{palyaSorok}): ");
+                lovesSor = Convert.ToInt32(Console.ReadLine());
+            }
+            while (lovesSor < 1 || lovesSor > palyaSorok);
+            do
+            {
+                Console.Write($"Írd be melyik oszlopba szeretnél lőni(1-{palyaSorok}): ");
+                lovesOszlop = Convert.ToInt32(Console.ReadLine());
+            }
+            while (lovesOszlop < 1 || lovesOszlop > palyaOszlopok);
         }
     }
 }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("aknahatastalanitas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2679f56168f517b96c183f0c6979fad7a032390a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ccebff1ea482569a8ca64cf14674a02096399290")]
 [assembly: System.Reflection.AssemblyProductAttribute("aknahatastalanitas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("aknahatastalanitas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
