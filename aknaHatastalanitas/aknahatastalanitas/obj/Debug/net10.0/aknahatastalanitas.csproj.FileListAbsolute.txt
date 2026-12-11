@@ -1,0 +1,17 @@
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\bin\Debug\net10.0\aknahatastalanitas.exe
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\bin\Debug\net10.0\aknahatastalanitas.deps.json
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\bin\Debug\net10.0\aknahatastalanitas.runtimeconfig.json
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\bin\Debug\net10.0\aknahatastalanitas.runtimeconfig.dev.json
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\bin\Debug\net10.0\aknahatastalanitas.dll
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\bin\Debug\net10.0\aknahatastalanitas.pdb
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\aknahatastalanitas.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\aknahatastalanitas.AssemblyInfoInputs.cache
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\aknahatastalanitas.AssemblyInfo.cs
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\aknahatastalanitas.csproj.CoreCompileInputs.cache
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\aknahatastalanitas.sourcelink.json
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\aknahatastalanitas.dll
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\refint\aknahatastalanitas.dll
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\aknahatastalanitas.pdb
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\aknahatastalanitas.genruntimeconfig.cache
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\ref\aknahatastalanitas.dll
+C:\Users\KomPhone\OneDrive\Asztali gép\Coding\aknaHatastalanitas\akna_hatastalanitas\aknaHatastalanitas\aknahatastalanitas\obj\Debug\net10.0\aknahata.B15DB621.Up2Date
