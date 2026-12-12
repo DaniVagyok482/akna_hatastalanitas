@@ -2,9 +2,17 @@
 {
     internal class Program
     {
-        static void palyaRajzolas(char[,] palya, int palyaSorok, int palyaOszlopok)
+        static int talalatok = 0;
+
+        static void palyaRajzolas(char[,] palya, int palyaSorok, int palyaOszlopok, int aknaszam)
         {
             Console.Clear();
+            Console.Write("--- Akna hatástalanító játék ---");
+            Console.SetCursorPosition(palyaOszlopok + 2, 0);
+            Console.WriteLine($"Eltalált aknák száma: {talalatok}".PadRight(10));
+            Console.SetCursorPosition(palyaOszlopok + 2, 1);
+            Console.WriteLine($"Maradt aknák: {aknaszam - talalatok}".PadRight(10));
+            Console.SetCursorPosition(0, 1);
             for (int idxSor = 0; idxSor <= palyaSorok - 1; idxSor++)
             {
                 for (int idxOszlop = 0; idxOszlop <= palyaOszlopok - 1; idxOszlop++)
@@ -15,47 +23,96 @@
                     //}
                     //else
                     //{
-                        Console.Write(palya[idxSor, idxOszlop]);
+                    Console.Write(palya[idxSor, idxOszlop]);
                     //}
                 }
                 Console.WriteLine();
             }
+            Console.SetCursorPosition(0, palyaSorok + 1);
+            Console.WriteLine(".: ide lőhetsz | O: Nem talált a lövés | X: talált a lövés");
         }
 
-        static bool loves(char[,] palya, int palyaSorok, int palyaOszlopok) 
+        static bool loves(char[,] palya, int palyaSorok, int palyaOszlopok)
         {
-            int lovesSor;
-            int lovesOszlop;
+            string lovesSor;
+            int lovesIntSora;
+            string lovesOszlop;
+            int lovesIntOszlopa;
             bool talalt = false;
+            bool hiba = false;
+
 
             do
             {
-                Console.Write($"Írd be melyik sorba szeretnél lőni(1-{palyaSorok}): ");
-                lovesSor = Convert.ToInt32(Console.ReadLine());
+                Console.SetCursorPosition(0, palyaSorok + 4);
+                Console.WriteLine("".PadRight(60));
+                Console.SetCursorPosition(0, palyaSorok + 3);
+                Console.WriteLine("".PadRight(60));
+                Console.SetCursorPosition(0, palyaSorok + 3);
+
+                if (hiba)
+                {
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    Console.WriteLine("Hibás adat".PadRight(60));
+                    Console.ForegroundColor = ConsoleColor.White;
+                }
+                Console.Write($"Írd be melyik sorba szeretnél lőni(1-{palyaSorok}, exit a kilépéshez): ");
+                lovesSor = Console.ReadLine();
+                if (lovesSor.ToLower() == "exit")
+                {
+                    Console.WriteLine("Kilépés...");
+                    return true;
+                }
+                lovesIntSora = Convert.ToInt32(lovesSor);
+                Console.WriteLine("".PadRight(60));
+                hiba = true;
             }
-            while (lovesSor < 1 || lovesSor > palyaSorok);
+            while (lovesIntSora < 1 || lovesIntSora > palyaSorok);
+
+            hiba = false;
+
             do
             {
-                Console.Write($"Írd be melyik oszlopba szeretnél lőni(1-{palyaSorok}): ");
-                lovesOszlop = Convert.ToInt32(Console.ReadLine());
-            }
-            while (lovesOszlop < 1 || lovesOszlop > palyaOszlopok);
+                Console.SetCursorPosition(0, palyaSorok + 4);
+                Console.WriteLine("".PadRight(60));
+                Console.SetCursorPosition(0, palyaSorok + 3);
+                Console.WriteLine("".PadRight(60));
+                Console.SetCursorPosition(0, palyaSorok + 3);
 
-            if (palya[lovesSor-1, lovesOszlop-1] == '#')
+                if (hiba)
+                {
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    Console.WriteLine("Hibás adat".PadRight(60));
+                    Console.ForegroundColor = ConsoleColor.White;
+                }
+                Console.Write($"Írd be melyik oszlopba szeretnél lőni(1-{palyaOszlopok}, exit a kilépéshez): ");
+                lovesOszlop = Console.ReadLine();
+                if (lovesOszlop.ToLower() == "exit")
+                {
+                    Console.WriteLine("Kilépés...");
+                    return true;
+                }
+                lovesIntOszlopa = Convert.ToInt32(lovesOszlop);
+                Console.WriteLine("".PadRight(60));
+                hiba = true;
+            }
+            while (lovesIntOszlopa < 1 || lovesIntOszlopa > palyaOszlopok);
+
+            if (palya[lovesIntSora - 1, lovesIntOszlopa - 1] == '#')
             {
                 talalt = true;
             }
 
-            if (talalt) 
+            if (talalt)
             {
-                palya[lovesSor-1, lovesOszlop-1] = 'X';
+                talalatok++;
+                palya[lovesIntSora - 1, lovesIntOszlopa - 1] = 'X';
             }
             else
             {
-                palya[lovesSor-1, lovesOszlop-1] = 'O';
+                palya[lovesIntSora - 1, lovesIntOszlopa - 1] = 'O';
             }
-
-            return talalt;
+            return false;
         }
 
         static void Main(string[] args)
@@ -73,7 +130,7 @@
                 Console.Clear();
                 if (hiba)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
                     Console.WriteLine("Hibás adat");
                     Console.ForegroundColor = ConsoleColor.White;
                 }
@@ -89,7 +146,7 @@
                 Console.Clear();
                 if (hiba)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
                     Console.WriteLine("Hibás adat");
                     Console.ForegroundColor = ConsoleColor.White;
                 }
@@ -99,12 +156,21 @@
             } while (palyaOszlopok < 5 || palyaOszlopok > 70);
 
             int maxAknaSzam = (int)Math.Floor(palyaOszlopok * palyaSorok * 0.1);
+            hiba = false;
 
             do
             {
+                Console.Clear();
+                if (hiba)
+                {
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    Console.WriteLine("Hibás adat");
+                    Console.ForegroundColor = ConsoleColor.White;
+                }
                 Console.Write($"Adja meg az aknák számát(1-{maxAknaSzam}): ");
                 aknaSzam = Convert.ToInt32(Console.ReadLine());
                 Console.Clear();
+                hiba = true;
             } while (aknaSzam < 1 || aknaSzam > maxAknaSzam);
 
             Console.Clear();
@@ -124,14 +190,14 @@
                 palya[rndSzam.Next(0, palyaSorok - 1), rndSzam.Next(0, palyaOszlopok - 1)] = '#';
             }
 
-            palyaRajzolas(palya, palyaSorok, palyaOszlopok);
+            bool kilepes;
 
             do
             {
-                loves(palya, palyaSorok, palyaOszlopok);
+                palyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaSzam);
 
-                palyaRajzolas(palya, palyaSorok, palyaOszlopok);
-            } while (true);
+                kilepes = loves(palya, palyaSorok, palyaOszlopok);
+            } while (aknaSzam-talalatok != 0 || kilepes);
         }
     }
 }
