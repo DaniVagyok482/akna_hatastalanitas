@@ -3,15 +3,19 @@
     internal class Program
     {
         static int talalatok = 0;
+        static bool mapOn = true;
+        static int lovesSzam = 0;
 
         static void palyaRajzolas(char[,] palya, int palyaSorok, int palyaOszlopok, int aknaszam)
         {
             Console.Clear();
             Console.Write("--- Akna hatástalanító játék ---");
-            Console.SetCursorPosition(palyaOszlopok + 2, 0);
+            Console.SetCursorPosition(palyaOszlopok + 30, 0);
             Console.WriteLine($"Eltalált aknák száma: {talalatok}".PadRight(10));
-            Console.SetCursorPosition(palyaOszlopok + 2, 1);
+            Console.SetCursorPosition(palyaOszlopok + 30, 1);
             Console.WriteLine($"Maradt aknák: {aknaszam - talalatok}".PadRight(10));
+            Console.SetCursorPosition(palyaOszlopok + 30, 2);
+            Console.WriteLine($"Lövések száma: {lovesSzam}".PadRight(10));
             Console.SetCursorPosition(0, 1);
             for (int idxSor = 0; idxSor <= palyaSorok - 1; idxSor++)
             {
@@ -32,36 +36,70 @@
             Console.WriteLine(".: ide lőhetsz | O: Nem talált a lövés | X: talált a lövés");
         }
 
-        static bool loves(char[,] palya, int palyaSorok, int palyaOszlopok)
+        static void menuKiiras(int aknaszam)
+        {
+            Console.Clear();
+            Console.WriteLine("--- Akna hatástalanító játék ---");
+            Console.WriteLine($"Eltalált aknák száma: {talalatok}".PadRight(10));
+            Console.WriteLine($"Maradt aknák: {aknaszam - talalatok}".PadRight(10));
+
+        }
+
+        static bool loves(char[,] palya, int palyaSorok, int palyaOszlopok, int aknaszam)
         {
             string lovesSor;
-            int lovesIntSora;
+            int lovesIntSora = 0;
             string lovesOszlop;
-            int lovesIntOszlopa;
+            int lovesIntOszlopa = 0;
             bool talalt = false;
             bool hiba = false;
 
 
             do
             {
-                Console.SetCursorPosition(0, palyaSorok + 4);
-                Console.WriteLine("".PadRight(60));
-                Console.SetCursorPosition(0, palyaSorok + 3);
-                Console.WriteLine("".PadRight(60));
-                Console.SetCursorPosition(0, palyaSorok + 3);
+                if (mapOn)
+                {
+
+                    Console.SetCursorPosition(0, palyaSorok + 4);
+                    Console.WriteLine("".PadRight(100));
+                    Console.SetCursorPosition(0, palyaSorok + 3);
+                    Console.WriteLine("".PadRight(100));
+                    Console.SetCursorPosition(0, palyaSorok + 3);
+                }
+                else
+                {
+                    Console.SetCursorPosition(0, 4);
+                    Console.Write("".PadRight(100));
+                    Console.SetCursorPosition(0, 5);
+                    Console.Write("".PadRight(100));
+                    Console.SetCursorPosition(0, 4);
+                }
 
                 if (hiba)
                 {
                     Console.ForegroundColor = ConsoleColor.DarkRed;
-                    Console.WriteLine("Hibás adat".PadRight(60));
+                    Console.WriteLine("Hibás adat".PadRight(100));
                     Console.ForegroundColor = ConsoleColor.White;
                 }
-                Console.Write($"Írd be melyik sorba szeretnél lőni(1-{palyaSorok}, exit a kilépéshez): ");
+                Console.Write($"Írd be melyik sorba szeretnél lőni(1-{palyaSorok}, exit a kilépéshez, map a pálya eltüntetéséhez): ");
                 lovesSor = Console.ReadLine();
                 if (lovesSor.ToLower() == "exit")
                 {
                     Console.WriteLine("Kilépés...");
                     return true;
+                }
+                if (lovesSor.ToLower() == "map")
+                {
+                    mapOn = !mapOn;
+                    if (mapOn)
+                    {
+                        palyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaszam);
+                    }
+                    else
+                    {
+                        menuKiiras(aknaszam);
+                    }
+                    continue;
                 }
                 lovesIntSora = Convert.ToInt32(lovesSor);
                 Console.WriteLine("".PadRight(60));
@@ -73,24 +111,48 @@
 
             do
             {
-                Console.SetCursorPosition(0, palyaSorok + 4);
-                Console.WriteLine("".PadRight(60));
-                Console.SetCursorPosition(0, palyaSorok + 3);
-                Console.WriteLine("".PadRight(60));
-                Console.SetCursorPosition(0, palyaSorok + 3);
+                if (mapOn)
+                {
+                    Console.SetCursorPosition(0, palyaSorok + 4);
+                    Console.WriteLine("".PadRight(60));
+                    Console.SetCursorPosition(0, palyaSorok + 3);
+                    Console.WriteLine("".PadRight(60));
+                    Console.SetCursorPosition(0, palyaSorok + 3);
+                }
+                else
+                {
+                    Console.SetCursorPosition(0, 4);
+                    Console.Write("".PadRight(100));
+                    Console.SetCursorPosition(0, 5);
+                    Console.Write("".PadRight(100));
+                    Console.SetCursorPosition(0, 4);
+                }
 
                 if (hiba)
                 {
                     Console.ForegroundColor = ConsoleColor.DarkRed;
-                    Console.WriteLine("Hibás adat".PadRight(60));
+                    Console.WriteLine("Hibás adat".PadRight(100));
                     Console.ForegroundColor = ConsoleColor.White;
                 }
-                Console.Write($"Írd be melyik oszlopba szeretnél lőni(1-{palyaOszlopok}, exit a kilépéshez): ");
+                Console.Write($"Írd be melyik oszlopba szeretnél lőni(1-{palyaOszlopok}, exit a kilépéshez, map a pálya eltüntetéséhez): ");
                 lovesOszlop = Console.ReadLine();
                 if (lovesOszlop.ToLower() == "exit")
                 {
                     Console.WriteLine("Kilépés...");
                     return true;
+                }
+                if (lovesOszlop.ToLower() == "map")
+                {
+                    mapOn = !mapOn;
+                    if (mapOn)
+                    {
+                        palyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaszam);
+                    }
+                    else
+                    {
+                        menuKiiras(aknaszam);
+                    }
+                    continue;
                 }
                 lovesIntOszlopa = Convert.ToInt32(lovesOszlop);
                 Console.WriteLine("".PadRight(60));
@@ -112,6 +174,7 @@
             {
                 palya[lovesIntSora - 1, lovesIntOszlopa - 1] = 'O';
             }
+            lovesSzam++;
             return false;
         }
 
@@ -194,10 +257,13 @@
 
             do
             {
-                palyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaSzam);
+                if (mapOn)
+                {
+                    palyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaSzam);
+                }
 
-                kilepes = loves(palya, palyaSorok, palyaOszlopok);
-            } while (aknaSzam-talalatok != 0 || kilepes);
+                kilepes = loves(palya, palyaSorok, palyaOszlopok, aknaSzam);
+            } while (aknaSzam - talalatok != 0 || kilepes);
         }
     }
 }
