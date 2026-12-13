@@ -1,34 +1,54 @@
-﻿namespace aknahatastalanitas
+﻿using System.Data;
+
+namespace aknahatastalanitas
 {
     internal class Program
     {
         static int talalatok = 0;
         static bool mapOn = true;
         static int lovesSzam = 0;
+        static List<string> iranyok = new List<string>();
 
-        static void palyaRajzolas(char[,] palya, int palyaSorok, int palyaOszlopok, int aknaszam)
+        static void PalyaRajzolas(char[,] palya, int palyaSorok, int palyaOszlopok, int aknaszam)
         {
+            int nagyobbitas;
             Console.Clear();
             Console.Write("--- Akna hatástalanító játék ---");
-            Console.SetCursorPosition(palyaOszlopok + 30, 0);
+
+            if (palyaOszlopok > 40) nagyobbitas = 2;
+            else nagyobbitas = 30;
+
+            Console.SetCursorPosition(palyaOszlopok + nagyobbitas, 0);
             Console.WriteLine($"Eltalált aknák száma: {talalatok}".PadRight(10));
-            Console.SetCursorPosition(palyaOszlopok + 30, 1);
+            Console.SetCursorPosition(palyaOszlopok + nagyobbitas, 1);
             Console.WriteLine($"Maradt aknák: {aknaszam - talalatok}".PadRight(10));
-            Console.SetCursorPosition(palyaOszlopok + 30, 2);
+            Console.SetCursorPosition(palyaOszlopok + nagyobbitas, 2);
             Console.WriteLine($"Lövések száma: {lovesSzam}".PadRight(10));
+            if (iranyok.Count > 0)
+            {
+                Console.SetCursorPosition(palyaOszlopok + nagyobbitas, 4);
+                Console.WriteLine("A lövésed ennek a szomszédjában van még akna: ");
+                int i = 0;
+                foreach (string irany in iranyok)
+                {
+                    Console.SetCursorPosition(palyaOszlopok + nagyobbitas, i + 5);
+                    Console.Write(irany);
+                    i++;
+                }
+            }
             Console.SetCursorPosition(0, 1);
             for (int idxSor = 0; idxSor <= palyaSorok - 1; idxSor++)
             {
                 for (int idxOszlop = 0; idxOszlop <= palyaOszlopok - 1; idxOszlop++)
                 {
-                    //if (palya[idxSor, idxOszlop] == '#')
-                    //{
-                    //    Console.Write('.');
-                    //}
-                    //else
-                    //{
+                    if (palya[idxSor, idxOszlop] == '#')
+                    {
+                        Console.Write('.');
+                    }
+                    else
+                    {
                     Console.Write(palya[idxSor, idxOszlop]);
-                    //}
+                    }
                 }
                 Console.WriteLine();
             }
@@ -36,7 +56,7 @@
             Console.WriteLine(".: ide lőhetsz | O: Nem talált a lövés | X: talált a lövés");
         }
 
-        static void menuKiiras(int aknaszam)
+        static void MenuKiiras(int aknaszam)
         {
             Console.Clear();
             Console.WriteLine("--- Akna hatástalanító játék ---");
@@ -45,7 +65,7 @@
 
         }
 
-        static bool loves(char[,] palya, int palyaSorok, int palyaOszlopok, int aknaszam)
+        static bool Loves(char[,] palya, int palyaSorok, int palyaOszlopok, int aknaszam)
         {
             string lovesSor;
             int lovesIntSora = 0;
@@ -93,11 +113,11 @@
                     mapOn = !mapOn;
                     if (mapOn)
                     {
-                        palyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaszam);
+                        PalyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaszam);
                     }
                     else
                     {
-                        menuKiiras(aknaszam);
+                        MenuKiiras(aknaszam);
                     }
                     continue;
                 }
@@ -114,9 +134,9 @@
                 if (mapOn)
                 {
                     Console.SetCursorPosition(0, palyaSorok + 4);
-                    Console.WriteLine("".PadRight(60));
+                    Console.WriteLine("".PadRight(100));
                     Console.SetCursorPosition(0, palyaSorok + 3);
-                    Console.WriteLine("".PadRight(60));
+                    Console.WriteLine("".PadRight(100));
                     Console.SetCursorPosition(0, palyaSorok + 3);
                 }
                 else
@@ -146,11 +166,11 @@
                     mapOn = !mapOn;
                     if (mapOn)
                     {
-                        palyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaszam);
+                        PalyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaszam);
                     }
                     else
                     {
-                        menuKiiras(aknaszam);
+                        MenuKiiras(aknaszam);
                     }
                     continue;
                 }
@@ -175,7 +195,38 @@
                 palya[lovesIntSora - 1, lovesIntOszlopa - 1] = 'O';
             }
             lovesSzam++;
+
+            Kereso(palya, lovesIntSora, lovesIntOszlopa);
+
             return false;
+        }
+
+        static void Kereso(char[,] palya, int lovesSor, int lovesOszlop)
+        {
+            iranyok.Clear();
+            lovesSor--;
+            lovesOszlop--;
+
+            int sorokSzama = palya.GetLength(0) - 1;
+            int oszlopokSzama = palya.GetLength(1) - 1;
+
+            int[] sorMuvelet = { -1, -1, -1, 0, 0, 1, 1, 1 };
+            int[] oszlopMuvelet = { -1, 0, 1, -1, 1, -1, 0, 1 };
+            string[] iranyNevek = { "Észak-Nyugat", "Észak", "Észak-Kelet", "Nyugat", "Kelet", "Dél-Nyugat", "Dél", "Dél-Kelet" };
+
+            for (int i = 0; i < 8; i++)
+            {
+                int vizsgaltSor = lovesSor + sorMuvelet[i];
+                int vizsgaltOszlop = lovesOszlop + oszlopMuvelet[i];
+                if (vizsgaltSor >= 0 && vizsgaltSor < sorokSzama && vizsgaltOszlop >= 0 && vizsgaltOszlop < oszlopokSzama)
+                {
+                    char vizsgaltMezo = palya[vizsgaltSor, vizsgaltOszlop];
+                    if (vizsgaltMezo == '#')
+                    {
+                        iranyok.Add(iranyNevek[i]);
+                    }
+                }
+            }
         }
 
         static void Main(string[] args)
@@ -253,17 +304,26 @@
                 palya[rndSzam.Next(0, palyaSorok - 1), rndSzam.Next(0, palyaOszlopok - 1)] = '#';
             }
 
-            bool kilepes;
+            bool kilepes = false;
 
             do
             {
                 if (mapOn)
                 {
-                    palyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaSzam);
+                    PalyaRajzolas(palya, palyaSorok, palyaOszlopok, aknaSzam);
                 }
 
-                kilepes = loves(palya, palyaSorok, palyaOszlopok, aknaSzam);
-            } while (aknaSzam - talalatok != 0 || kilepes);
+                kilepes = Loves(palya, palyaSorok, palyaOszlopok, aknaSzam);
+                if (kilepes)
+                {
+                    break;
+                }
+            } while (aknaSzam - talalatok != 0);
+
+            if (aknaSzam - talalatok == 0)
+            {
+                Console.WriteLine("Nyertél!");
+            }
         }
     }
 }
